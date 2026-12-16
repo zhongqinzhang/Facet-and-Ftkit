@@ -10,7 +10,7 @@
 | **Facet** | **0.1.0-beta.2** | Windows x64 · English and Chinese | **[Installer · 13.49 MB](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/facet-v0.1.0-beta.2/Facet-Setup-0.1.0-beta.2-x64.exe)** · [Repository copy](https://raw.githubusercontent.com/zhongqinzhang/Facet-and-Ftkit/main/downloads/facet/0.1.0-beta.2/Facet-Setup-0.1.0-beta.2-x64.exe) |
 | **Ftkit** | **0.1.0-beta.2** | Linux x86_64 | **[Archive · 6.82 MB](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/ftkit-v0.1.0-beta.2/ftkit-0.1.0-beta.2-linux-x86_64.tar.gz)** · [Repository copy](https://raw.githubusercontent.com/zhongqinzhang/Facet-and-Ftkit/main/downloads/ftkit/0.1.0-beta.2/ftkit-0.1.0-beta.2-linux-x86_64.tar.gz) |
 
-**User manuals** · [Facet](downloads/facet/0.1.0-beta.2/docs/en-US/user-guide.txt) · [Ftkit in Chinese](downloads/ftkit/0.1.0-beta.2/用户手册.txt)
+**User manuals** · [Facet](downloads/facet/0.1.0-beta.2/docs/en-US/user-guide.txt) · [Ftkit](downloads/ftkit/0.1.0-beta.2/user-guide.txt) · [Ftkit in Chinese](downloads/ftkit/0.1.0-beta.2/用户手册.txt)
 
 **Installation guides** · [Facet](downloads/facet/0.1.0-beta.2/README.md) · [Ftkit](downloads/ftkit/0.1.0-beta.2/README.md)
 

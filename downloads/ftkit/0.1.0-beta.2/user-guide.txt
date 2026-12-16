@@ -1,0 +1,1170 @@
+Ftkit User Guide
+================
+
+Ftkit 0.1.0-beta.2 for Linux x86_64
+Companion viewer    Facet 0.1.0-beta.2
+Updated             December 16, 2026
+
+This guide covers installation, all nine conversion tasks and five ways to
+run Ftkit. To get started, install Ftkit as described in Chapter 2, open a
+terminal in your calculation directory and run ftkit. Use the task list in
+Chapter 1 to choose a number.
+
+Beta 2 follows the October 22 release, 0.1.3-preview-20261022-phononfix.
+The version number is lower because Ftkit now follows Facet's numbering.
+Beta 2 includes three density conversion tasks that were missing from the
+October package.
+
+Commands omit the shell prompt so you can copy them directly. Replace the
+example paths with your own. Run pwd to see your current directory and cd
+to change it. Linux file names are case-sensitive. OUTCAR and outcar name
+different files. Use Ctrl+F to find a task number, option or error message.
+
+
+Contents
+--------
+
+01  What Ftkit does and which task to choose
+02  Installation, verification and upgrades
+03  Five ways to run Ftkit
+04  Task 101 — Relaxation and AIMD trajectories from OUTCAR
+05  Task 103 — NEB reaction paths
+06  Task 201 — A single magnetic structure
+07  Task 202 — A project with multiple magnetic structures
+08  Task 301 — VASP phonons at a single q point
+09  Task 302 — Quantum ESPRESSO phonons
+10  Viewing and adjusting results in Facet
+11  Command-line options and exit codes
+12  Troubleshooting, limits and feedback
+13  Tasks 401, 402 and 403 — Density data and Cube conversion
+
+
+01  What Ftkit does and which task to choose
+============================================
+
+Ftkit converts first-principles calculation results into Facet documents or
+density grids in Cube format. It runs independently in a Linux terminal.
+If you have used VASPKIT, the numbered menu will look familiar. Conversion
+runs without a graphical interface. Copy the result to the computer where
+you use Facet and open it there. The prebuilt program runs without Python
+or a Rust toolchain.
+
+Task guide
+
+  101  VASP relaxation or ab initio molecular dynamics (AIMD)
+       Input     OUTCAR
+       Output    trajectory.facet
+       A sequence of structures with properties for each frame.
+
+  103  Nudged elastic band (NEB) reaction path
+       Input     Numbered subdirectories, each with CONTCAR and OUTCAR
+       Output    neb-path.facet
+       One frame per NEB image, with its relative energy.
+
+  201  Single magnetic structure
+       Input     OUTCAR
+       Output    magnetic.facet
+       A static structure with magnetic moment vectors.
+
+  202  Batch magnetic structures
+       Input     An OUTCAR in each immediate subdirectory
+       Output    magnetic-batch.facetproj
+       One project containing independent static structures.
+
+  301  VASP phonon modes
+       Input     OUTCAR with complete phonon results
+       Output    phonons.facet
+       All modes at the Γ point of the calculation cell.
+
+  302  Quantum ESPRESSO (QE) phonon modes
+       Input     scf.in, scf.out and matdyn.modes, or a ZIP containing them
+       Output    phonons.facet
+       All q points and modes present in the input.
+
+  401  Gaussian or other scalar Cube data
+       Input     A single-field .cube file containing an electron density,
+                 density difference or spin density
+       Output    density.cube
+
+  402  QE charge density
+       Input     XML and either charge-density.dat or charge-density.hdf5
+                 in a prefix.save directory
+       Output    density.cube
+       Choose the total density or an available spin component.
+
+  403  ABACUS charge density
+       Input     chg.cube or a directory of standard spin-channel files
+       Output    density.cube
+       Combine channels to obtain total or spin density, or select a
+       component.
+
+A .facet document can contain a static structure, a trajectory or phonon
+data. The document records its type explicitly. The file extension and
+frame count alone cannot tell you the type. A .facetproj project can hold
+several objects and their display settings.
+
+Where your files go
+
+By default, Ftkit writes to the directory where you ran the command, even
+when the input is elsewhere. It replaces an existing output file without
+asking. To keep an earlier result, rename it or use -o to choose a new name.
+Tasks 301 and 302 both write phonons.facet. Use distinct names when running
+both in one directory. The same precaution applies to tasks 401–403, which
+all write density.cube. Never point -o at OUTCAR, CONTCAR or any input file.
+
+
+02  Installation, verification and upgrades
+===========================================
+
+2.1 Extract and verify the package
+
+Place the archive in a directory where you plan to keep Ftkit, such as your
+own software directory. If you downloaded SHA256SUMS.txt alongside the
+archive, first run the following command in that directory.
+
+  sha256sum -c SHA256SUMS.txt
+
+Extract the archive and run the verification script.
+
+  tar -xzf ftkit-0.1.0-beta.2-linux-x86_64.tar.gz
+  cd ftkit-0.1.0-beta.2-linux-x86_64
+  bash verify.sh
+
+The script checks the packaged files against their checksums, starts Ftkit
+and runs representative conversions. Once all checks pass, it runs install.sh
+to add the extracted directory to your Bash PATH. PATH is the list of
+directories your shell searches for commands. The program stays in the
+extracted directory. Installation requires no administrator privileges
+and leaves /usr/bin unchanged.
+
+Run these commands once in the terminal you already have open.
+
+  source "$HOME/.config/ftkit/env.sh"
+  ftkit --version
+  ftkit --help
+
+Check that the version command prints the following line.
+
+  ftkit 0.1.0-beta.2
+
+The verification script runs in a child process, so it cannot change the
+environment of the parent shell. The source command applies the change to
+your current shell. New Bash sessions read the updated startup files.
+
+Look for verification-*/report.txt under the extracted directory. The
+asterisk stands for a random suffix. A pass covers the automated checks.
+You can use the supplied files in example/ to try the interactive menu and
+inspect the results in Facet before converting your own data.
+
+2.2 Other ways to run or install Ftkit
+
+To run the checks and leave PATH unchanged, use
+
+  bash verify.sh --no-install
+
+To set up PATH without running the full set of conversion checks, use
+
+  bash install.sh
+
+To run directly from the extracted directory without changing PATH, use
+
+  ./ftkit
+
+You can also run the program by its full path.
+
+  "$HOME/software/ftkit-0.1.0-beta.2-linux-x86_64/ftkit" --version
+
+The scripts use Bash 4+ and common utilities including coreutils, awk, grep
+and cmp. Some optional checks use unzip. This release has no Conda, pip or
+apt installer. The README.md in the source tree lists the requirements for
+building from source. The prebuilt archive is sufficient for normal use.
+
+2.3 What the installer changes
+
+The installer uses the executable in place. It makes three changes.
+
+  1. It writes $HOME/.config/ftkit/env.sh.
+  2. It maintains a marked Ftkit PATH block in $HOME/.bashrc.
+  3. It maintains the same block in the first existing login file that Bash
+     reads, in the order .bash_profile, .bash_login, .profile. It creates
+     .bash_profile if none of these files exists.
+
+Running the installer again updates the existing block. It preserves other
+Bash settings and migrates PATH blocks managed by earlier versions. If a
+block is incomplete or its opening and closing markers disagree, installation
+stops before applying the new configuration. The installation path may
+contain spaces. Colons and line breaks are unsupported.
+
+Upgrading
+
+The current package provides the ftkit command only. Update any scripts
+that still call the old fakit command. The installer leaves earlier program
+directories and environment files in place.
+
+Extract the new version into a separate directory and run bash verify.sh
+there. Refresh the current shell and check which executable it finds.
+
+  source "$HOME/.config/ftkit/env.sh"
+  hash -r
+  command -v ftkit
+  ftkit --version
+
+Confirm the path and version before removing older copies. Keep the active
+directory in place. If you move it, run bash install.sh from its new location
+and reload the environment file.
+
+Uninstalling
+
+Remove the entire marked block, including both markers, from .bashrc and
+the login file used above. Preserve the rest of each file.
+
+  # >>> ftkit PATH >>>
+  # <<< ftkit PATH <<<
+
+Remove $HOME/.config/ftkit/env.sh and any Ftkit program directories you no
+longer need. Open a new terminal.
+
+2.4 Target Linux systems
+
+The three target systems all use the x86_64 architecture.
+
+  workstation
+    Rocky Linux 8.10, glibc 2.28, kernel 5.4.0-100-generic
+
+  bohr
+    Rocky Linux 9.2, glibc 2.34, kernel 5.14.0-284.11.1.el9_2.x86_64
+
+  dirac
+    CentOS 6.7, glibc 2.12, kernel 2.6.32-573.el6.x86_64
+
+Ftkit is statically linked with musl and runs independently of the system
+glibc. An older kernel may still lack features the program needs. This build
+has yet to be tested on these three machines. Run bash verify.sh --no-install
+first, especially on CentOS 6.7.
+
+To identify your operating system, CPU architecture, glibc and kernel, run
+
+  cat /etc/os-release
+  uname -m
+  getconf GNU_LIBC_VERSION
+  uname -r
+
+On CentOS 6, if /etc/os-release is missing, use
+
+  cat /etc/redhat-release
+
+
+03  Five ways to run Ftkit
+==========================
+
+These examples use task 301 and a VASP phonon OUTCAR in the current
+directory. Tasks 101, 103, 201, 202, 301 and 302 take one menu answer. The
+density tasks also require a field selection, as shown in Section 13.2.
+Choose one method below. Running several examples in the same directory
+can replace an earlier output.
+
+1. Use the interactive menu
+
+  ftkit
+
+Enter 301 and press Enter. To quit, enter 0. Ftkit performs one task and
+exits. The menu uses the default file names and locations.
+
+2. Pass options on the command line
+
+  ftkit -task 301 -i OUTCAR -o vasp-phonons.facet
+
+This form is convenient for scripts, batch jobs and custom paths. Separate
+arguments with spaces. Quote paths that contain spaces.
+
+  ftkit -task 201 -i "FM state/OUTCAR" -o "FM state.facet"
+
+3. Pipe an answer into Ftkit
+
+  echo 301 | ftkit
+
+Use printf when you want precise control over line breaks.
+
+  printf '301\n' | ftkit
+
+4. Pipe a group of commands into Ftkit
+
+  (echo 301; echo) | ftkit
+
+This runs the same task as method 3. Ftkit ignores the trailing blank line.
+
+5. Redirect input from an answer file
+
+  printf '301\n' > cmd.in
+  ftkit < cmd.in
+
+You can choose any file name. In this example, the file contains one line.
+
+  301
+
+Piped or redirected input may contain blank lines and must fit within
+4096 bytes. Supply only the task number and, for a density task, the field
+number on the next line. Extra nonblank answers, including file paths,
+thresholds or another task number, cause an error. Use method 2 for custom
+file paths. The value 0 quits the menu or an answer stream. The command
+ftkit -task 0 is invalid.
+
+
+04  Task 101 — Relaxation and AIMD trajectories from OUTCAR
+===========================================================
+
+Run this command in the directory of a VASP relaxation or ab initio
+molecular dynamics (AIMD) calculation.
+
+  ftkit -task 101
+
+To specify the input and output files, use
+
+  ftkit -task 101 -i run/OUTCAR -o run-trajectory.facet
+
+Open trajectory.facet, or the name you chose with -o, in Facet. Step through
+the frames to inspect the structure, atomic force vectors and energy changes.
+
+Ftkit reads the cell, atomic positions, forces, TOTEN and maximum atomic
+force. TOTEN is the free energy reported by VASP in electronvolts (eV).
+Forces are in eV/Å, where Å denotes an ångström. For AIMD, Ftkit also keeps
+time, temperature and other properties when available.
+
+How to read Relative energy (eV)
+
+Ftkit uses the lowest available TOTEN among the frames written to this
+trajectory as the energy zero. It subtracts that value from each retained
+frame's TOTEN. For example, a trajectory with the following energies gives
+
+  Frame                         1       2       3
+  TOTEN (eV)                  −10     −12     −11
+  Relative energy (eV)          2       0       1
+
+Energy differences stay the same. Frames with missing energy values keep
+those gaps. A single available energy becomes zero. If all values are
+missing, the trajectory has no energy channel. This calculation leaves
+forces, temperatures, times and structures unchanged.
+
+The October 16, 2026 preview introduced this convention. Its r2 revision
+shortened the label to Relative energy (eV) and kept the same energy zero.
+No extra option is required. To apply it to an older result, convert the
+original input again. Existing .facet files and earlier programs stay as
+they were.
+
+Time and step numbers
+
+For a relaxation, the step number gives the order of optimization iterations.
+It has no physical time scale. For AIMD, time depends on the POTIM time step
+in OUTCAR. Ftkit leaves unavailable properties missing. The main supported
+VASP runs are molecular dynamics with IBRION = 0 and relaxations with
+IBRION = 1, 2 or 3.
+
+Selecting a subset of frames
+
+  ftkit -task 101 --stride 10
+
+Ftkit starts at the first complete frame and keeps frames 1, 11, 21 and so
+on. The final frame appears only if it falls on that interval. Frame numbers
+and AIMD times retain their original values. Only retained frames contribute
+to the energy zero.
+
+For example, with TOTEN values of −10, −20 and −8 eV, --stride 2 selects
+frames 1 and 3. Their lowest energy is −10 eV, so the output values are
+0 and 2 eV.
+
+Limits and disk space
+
+  - Ftkit does not read XDATCAR. There is no task 102.
+  - Ftkit processes long trajectories one frame at a time and stages them
+    on the file system that holds the output directory. Allow space for
+    both temporary data and the finished file.
+  - Cancellation or failure before the final write leaves any previous
+    output intact. A forced shutdown can leave a temporary directory.
+
+
+05  Task 103 — NEB reaction paths
+=================================
+
+A nudged elastic band (NEB) calculation represents a reaction path as a
+series of structures called images. Use a directory layout like this one.
+
+  neb/
+    00/CONTCAR
+    00/OUTCAR
+    01/CONTCAR
+    01/OUTCAR
+    02/CONTCAR
+    02/OUTCAR
+
+From inside neb, run
+
+  ftkit -task 103
+
+From the directory that contains neb, run
+
+  ftkit -task 103 --root neb -o neb-path.facet
+
+You can use -i neb in place of --root neb. Use only one of the two options.
+Ftkit scans the immediate subdirectories whose names it can read as image
+numbers and sorts them numerically. Supply a CONTCAR and an OUTCAR for every
+image, including both endpoints. A missing CONTCAR causes an error even if
+POSCAR is present. A missing or incomplete image stops the conversion.
+
+Each image becomes a frame in Facet. Ftkit reads the final TOTEN from each
+OUTCAR and subtracts the lowest of these values across the entire path,
+including the endpoints. This convention has applied since October 16, 2026.
+For final energies of −10, −12 and −11 eV in images 00, 01 and 02, Facet
+shows relative energies of 2, 0 and 1 eV.
+
+Tasks 101 and 103 choose a separate energy zero for each output. To compare
+absolute energies across files, return to the original values. The frames
+indicate positions along the reaction path. They have no molecular dynamics
+time scale. Ftkit leaves transition-state identification and barrier
+calculations to the user.
+
+Input requirements
+
+  - Task 103 accepts a positive CONTCAR scale factor or a negative value
+    specifying the target volume. It handles Direct and Cartesian coordinates
+    and Selective dynamics.
+  - Every image must have the same number of atoms in the same element order.
+    On a mismatch, Ftkit identifies the affected image and atom position.
+    Check the ordering of atoms of the same element yourself. Exchanging two
+    such atoms can leave the element list unchanged.
+  - Task 103 does not accept --stride.
+  - For both 101 and 103, the output path must differ from all inputs and
+    their hard links. If the task fails or you cancel it before replacement,
+    the previous result remains intact.
+
+
+06  Task 201 — A single magnetic structure
+==========================================
+
+Run this command in the directory of a magnetic calculation.
+
+  ftkit -task 201
+
+To change the output name or the display axis for collinear moments, use
+one of these commands.
+
+  ftkit -task 201 -i OUTCAR -o FM.facet
+  ftkit -task 201 --axis x
+
+The default output is magnetic.facet. Facet opens it as a static structure
+with moment vectors and no trajectory playback bar.
+
+Which moments are used?
+
+Ftkit finds the last complete, matching pair of structure and site-resolved
+magnetic moment records in OUTCAR. It reads the tot column in the per-atom
+magnetization tables. The unit is the Bohr magneton (μB). The initial MAGMOM
+values and a separate POSCAR cannot replace a matching pair. Ftkit does not
+add an orbital contribution to these moments.
+
+If OUTCAR ends with an incomplete record, Ftkit may use an earlier complete
+pair and explain why. Check convergence separately in the VASP calculation.
+If no usable moments are available, conversion fails. Check that VASP was
+configured to print per-atom magnetization tables, including the projection
+output required for your calculation.
+
+Collinear calculations
+
+Each atom has a signed moment. By default, positive and negative values
+appear along +z and −z, respectively. Choose --axis x, --axis y or --axis z
+to set the display axis. The default is z. This choice only determines how
+Facet draws a signed scalar. A collinear calculation alone does not determine
+a three-dimensional spin direction.
+
+Noncollinear calculations and spin–orbit coupling (SOC)
+
+Ftkit reads all three components and uses VASP's SAXIS setting to express the
+moments in Cartesian coordinates. The --axis option applies only to collinear
+display. It cannot rotate a noncollinear result.
+
+
+07  Task 202 — A project with multiple magnetic structures
+==========================================================
+
+Place the calculations in separate subdirectories under one parent.
+
+  magnetic-comparison/
+    1-AAABBB/OUTCAR
+    2-AB/OUTCAR
+    3-FM/OUTCAR
+
+From inside magnetic-comparison, run
+
+  ftkit -task 202
+
+Open magnetic-batch.facetproj. The project tree on the left contains three
+independent static structures named after their directories.
+
+  1-AAABBB
+  2-AB
+  3-FM
+
+Select a name to view that structure. From the parent of magnetic-comparison,
+you can specify the root, collinear display axis and project name together.
+
+  ftkit -task 202 --root magnetic-comparison --axis z -o comparison.facetproj
+
+Ftkit visits only immediate subdirectories. It ignores the root directory's
+own OUTCAR and any deeper subdirectories. Within each calculation, it uses
+the same matching rule as task 201. It skips directories with a missing
+OUTCAR, missing moments or unreadable data and reports the reasons at the end.
+
+  Exit code    Result
+  0            All directories succeeded. Ftkit wrote the project.
+  3            Some succeeded. Ftkit wrote the project. Check the list of
+               skipped directories before using the result.
+  2            No usable structures. An existing project remains intact.
+
+Comparing magnetic moments
+
+All structures in a batch share an initial arrow scale and width. Suppose
+the largest moment in one structure is 2 μB and in another it is 4 μB.
+With the shared scale, the second structure's longest arrow is twice as long
+as the first's. Separate runs of task 201 set their scales independently.
+In that case, compare the numerical values directly.
+
+
+08  Task 301 — VASP phonons at a single q point
+===============================================
+
+Run this command in the directory containing your phonon OUTCAR.
+
+  ftkit -task 301
+
+To specify both file names, use
+
+  ftkit -task 301 -i OUTCAR-phonon -o vasp-phonons.facet
+
+The input must contain the full cell, atom, mass, frequency and eigenvector
+data. The default output, phonons.facet, contains all modes in one document.
+If N is the number of atoms in the calculation cell, a complete set has 3N
+modes. For example, a cell with 80 atoms has 240 modes.
+
+The wave vector q describes how the vibration varies across cells. Task 301
+reads a single point, the Γ point (q = 0) of the VASP calculation cell. For
+a supercell calculation, this is the Γ point of that supercell. Ftkit does
+not unfold the result into a primitive-cell phonon dispersion.
+
+Ftkit accounts for the VASP mass convention when converting the eigenvectors
+to displacements. Use the displacements directly. Dividing by the atomic
+masses again would apply an extra correction.
+
+In Facet, select a mode, change the frequency unit, show displacement arrows
+or play the vibration. Imaginary frequencies keep their flags. You can view
+the same mode in cm⁻¹, THz or its equivalent energy in meV.
+
+Reading mass-corrected sections
+
+Since October 22, 2026, Ftkit recognizes VASP's two-line heading for the
+mass-corrected section. When the original and mass-corrected sections both
+describe the same modes, Ftkit writes one complete set. The two sections
+must agree. Conflicting cell parameters or effective atomic masses, even at
+the end of OUTCAR, cause an error and leave the earlier output intact.
+Keep the original headings in OUTCAR.
+
+Task 301 does not accept --axis, --root or --stride. The file stores mode
+data so Facet can animate the selected mode when you open it.
+
+Size limits
+
+The September 28, 2026 fix removed an early rejection based on a 256 MiB
+working-memory estimate derived from the atom count. The phonon fix from
+the same date also removed the separate 64 MiB cap on the mode block for
+one q point.
+
+Limits still include 10,000 atoms, a 2 GiB output archive and 4 GiB of total
+uncompressed data. The process can still run out of memory. Use a compatible
+Facet release such as 0.1.0-beta.2 to open files that exceed the older limits.
+
+
+09  Task 302 — Quantum ESPRESSO phonons
+=======================================
+
+9.1 Read a directory
+
+Place these three files in one directory.
+
+  scf.in
+  scf.out
+  matdyn.modes
+
+In that directory, run
+
+  ftkit -task 302
+
+From its parent directory, you can use
+
+  ftkit -task 302 -i qe-result -o qe-phonons.facet
+
+Directory input requires the three names shown above. The self-consistent
+field (SCF) output in scf.out alone lacks the full phonon mode data.
+
+9.2 Specify all three paths
+
+If the files have other names or live in different directories, supply each
+path explicitly. Copy the following command as a single line.
+
+  ftkit -task 302 --scf-in calc/scf.in --scf-out calc/scf.out --modes modes/custom.modes -o qe-phonons.facet
+
+Supply --scf-in, --scf-out and --modes together. Omit -i in this form.
+
+9.3 Read a ZIP archive
+
+  ftkit -task 302 -i qe-result.zip -o qe-phonons.facet
+
+The ZIP may contain subdirectories. It must contain exactly one match for
+each of scf.in, scf.out and matdyn.modes. Packing multiple calculations with
+the same names into one ZIP can make the selection ambiguous. Ftkit reads
+the files directly inside the ZIP and leaves the calculation directory free
+of extracted copies.
+
+9.4 Modes, q points and input limits
+
+Use the flvec output from matdyn.x for matdyn.modes. It contains complex
+eigenmode displacements. A frequency list, the fleig output, a dynamical
+matrix file or electron–phonon coupling data cannot supply this input.
+
+Ftkit retains every supplied q point in input order, along with its modes,
+complex displacements and frequencies. It leaves gaps in the input path
+unfilled. Facet displays a phonon dispersion for a file with multiple q
+points. Ftkit uses the displacements as defined by QE, with no additional
+VASP mass correction.
+
+  Input                     Maximum size or count
+  scf.in                    8 MiB
+  scf.out                   64 MiB
+  matdyn.modes              256 MiB
+  ZIP archive               10,000 entries
+
+When reading a ZIP, Ftkit enforces the size limits on the actual data
+decompressed for each required file. These limits control input size.
+Peak memory use can differ.
+
+
+10  Viewing and adjusting results in Facet
+==========================================
+
+Open the converted file with Facet 0.1.0-beta.2. If double-clicking still
+opens an older copy of Facet, save your work, close the old application and
+open the file from the new version.
+
+The message "project schema version 20 requires a newer application" means
+the viewer cannot read that project format. It does not by itself indicate
+corruption of the calculation data. Use a compatible viewer and leave the
+version number in the file unchanged.
+
+10.1 What to expect when you open a result
+
+  101, 103    A sequence with playback controls and frame properties.
+  201         A static structure with moment arrows. There is no playback bar.
+  202         A project of static structures. Select a directory name in the
+              project tree to switch between them.
+  301, 302    Phonon data with controls for q point, mode, frequency unit,
+              amplitude and phase.
+  401–403     A scalar grid in a Cube file. See Section 13.7.
+
+10.2 Arrow length, width and color
+
+Select a vector in the list or in the view. In the properties panel on the
+right, adjust Display length and Width. A setting of 100% uses the reference
+size stored for that object. Changing these percentages leaves the numerical
+data unchanged.
+
+Click the color dot on the left of a vector row to open the color picker
+directly. The current selection determines what changes.
+
+  - When vectors are selected, the color applies only to that selection.
+  - When nothing is selected, it applies to the vector or group in the row.
+
+For example, clear the selection before changing the color of an entire
+group. One continuous color adjustment is one undo step. Press Esc to cancel
+the adjustment.
+
+How the initial sizes are set
+
+  - For magnetic moments, tasks 201 and 202 set and save a length reference
+    equal to 85% of the earlier shared reference.
+  - For phonons, Facet sets the length reference on first opening the file.
+    It uses 50% of the earlier shared reference.
+  - Arrow widths follow the sizing rules for newly created vectors. Magnetic
+    moment arrows start red and phonon arrows start orange.
+
+The panel initially shows 100% because the stored reference already includes
+the adjustment. Leave it at 100% to keep the intended initial size. Task 202
+uses a shared scale across structures. Task 201 sets a scale for each run.
+
+With the default Centered position, a magnetic moment arrow passes through
+the atom. The sphere hides part of the arrow. Choose Surface in the appearance
+settings to place the tail on the sphere's surface. Both positions represent
+the same magnetic moment.
+
+10.3 Phonon animation and units
+
+With a single q point, Facet shows one frequency line with a point for each
+mode. If modes share a frequency, use the mode list to select them separately.
+With several q points, Facet shows the dispersion. Switch between cm⁻¹, THz
+and meV to change the displayed units.
+
+Displacement arrows show how far and in which direction each atom has moved
+from equilibrium. For a one-dimensional vibration, picture an atom moving
+left and right. Its arrow vanishes at the center, reaches its greatest length
+at either extreme and reverses direction as the atom crosses the center.
+The atom can be moving fastest when the arrow vanishes. Read the arrow as
+a displacement from equilibrium. It gives no indication of velocity.
+
+Facet keeps the arrow scale fixed during playback. It does not rescale the
+longest arrow in each frame. Two controls affect the illustration.
+
+  Display amplitude    Changes the illustrated atomic motion and the
+                       displacement arrows together.
+  Display length       Changes only the arrows. Atom motion stays the same.
+
+Use Export GIF for a presentation animation. Save the .facet document to
+keep all the modes available for later selection.
+
+10.4 Save your changes
+
+Save the .facet or .facetproj document to keep arrow lengths, widths, colors
+and other display settings. Saved settings take precedence when you reopen
+the document or upgrade Facet. The initial size adjustments apply only once.
+
+Converting again with the same output name replaces the file, including any
+display edits saved in Facet. Save your edited copy under a different name
+or choose a new output with -o.
+
+
+11  Command-line options and exit codes
+=======================================
+
+Basic commands
+
+  ftkit                  Open the numbered menu.
+  ftkit -h               Show help. Also accepts -help and --help.
+  ftkit -v               Show the version. Also accepts --version.
+  ftkit -task NUMBER     Run one task. Also accepts --task.
+
+File options
+
+  -i PATH                Specify the input. Also accepts --input.
+  -o PATH                Specify the output. Also accepts --output.
+  --overwrite            Accepted for compatibility. Ftkit already replaces
+                         existing output files by default.
+
+Task-specific options
+
+  --root DIR             Root directory for 103 or 202. Use this or -i.
+  --axis x|y|z           Display axis for collinear moments in 201 or 202.
+                         The default is z.
+  --scf-in FILE          QE SCF input for 302. Supply all three QE options
+                         together and omit -i.
+  --scf-out FILE         QE SCF output for 302.
+  --modes FILE           QE matdyn.x flvec output for 302.
+  --field NAME           Density field for 401, 402 or 403. The command-line
+                         default is total. See Section 13.2.
+  --stride N             Keep every Nth frame for task 101, beginning with
+                         the first complete frame. N must be a positive
+                         integer. The default is 1.
+
+Replace uppercase placeholders with your own values. For --axis, choose one
+of x, y and z. Unsupported options, repeated options and missing values are
+errors. If a path begins with a hyphen, prefix it with ./ as in
+
+  ftkit -task 201 -i ./-special/OUTCAR
+
+Give the task number as a separate argument. Use ftkit -task 301. The forms
+ftkit 301 and ftkit -task=301 are invalid.
+
+Exit codes
+
+  0     Success, or the user entered 0 to quit the menu.
+  2     Input, argument, parsing or output error.
+  3     Partial success in task 202. A project was written. Some directories
+        were skipped.
+  130   Ftkit handled Ctrl+C before replacing the output file.
+
+To see the exit code in Bash, run this immediately after the Ftkit command.
+
+  echo $?
+
+When writing a batch script, handle code 3 separately so you can use the
+project and review the skipped directories.
+
+Ftkit prepares the complete result before placing it at the output path.
+If conversion fails before that point, the old result remains intact. An
+interrupt after a successful write leaves the operation successful. While
+writing a Cube file, Ftkit checks for cancellation periodically so it can
+stop before it finishes formatting the whole grid.
+
+
+12  Troubleshooting, limits and feedback
+========================================
+
+"command not found"
+
+  Run the following commands to reload the environment and check the path.
+
+    source "$HOME/.config/ftkit/env.sh"
+    command -v ftkit
+
+  If you moved the installation, run bash install.sh in the new directory
+  and reload the environment file.
+
+"Permission denied"
+
+  Check that extraction preserved the executable bit. From the extracted
+  directory, you can restore it with
+
+    chmod +x ftkit
+
+  If the file system prohibits execution, move the package to one that
+  permits it and repeat the installation steps.
+
+"cannot execute binary file" or failure at startup
+
+  Check that uname -m reports x86_64 and verify the archive checksum. On
+  older kernels, the program may require system calls that are unavailable
+  even when there is no glibc error. Include the system information from
+  Section 2.4 and the verification report when requesting help.
+
+"no OUTCAR" or "cannot open"
+
+  Run pwd and ls to check your directory and the exact spelling of the file.
+  Task 201 uses the current directory unless you specify an input. From a
+  parent directory, use -i to choose a file or task 202 to scan subdirectories.
+
+Missing or incomplete magnetization records
+
+  Check whether VASP printed the site-resolved magnetization tables in
+  OUTCAR and whether the calculation finished. Ftkit reads the calculated
+  moments from those tables. It never substitutes the initial MAGMOM values
+  or fills missing moments with zeros.
+
+Task 301 reports "duplicate phonon section" or "found 0" despite visible modes
+
+  Older builds can misread VASP's two-line mass-corrected heading. Install
+  0.1.0-beta.2 and rerun the conversion with ftkit. Check that your scripts
+  no longer call fakit. Genuinely duplicated or contradictory mode sections
+  still cause errors. Keep the original lines so the checks remain meaningful.
+
+Task 301 reports missing modes or masses
+
+  Supply the complete phonon OUTCAR. A frequency excerpt lacks the matching
+  structure, atomic masses and full eigenvectors needed for conversion.
+
+"ZIP entry exceeds limit"
+
+  This error concerns a block inside the result archive. The input OUTCAR
+  size and available system memory are separate considerations. The phonon
+  fix of September 28, 2026 removed the separate 64 MiB cap for all modes
+  at a single q point. If you still see "limit 67108864", check the versions
+  of both Ftkit and Facet. An older viewer may reject a large file even
+  after you have updated the converter.
+
+Other size limits
+
+  These are fixed program limits. Available memory can impose a lower
+  practical limit. MiB and GiB denote mebibytes and gibibytes.
+
+  101, 103, 301, 302     Up to 2 GiB per output archive and 4 GiB in total
+                         after decompression. The 64 MiB limit still applies
+                         to individual trajectory frames and other non-mode
+                         data blocks. Phonon mode blocks have no separate cap.
+
+  201, 202               Up to 64 MiB per output archive and 128 MiB in total
+                         after decompression. For task 202 these limits apply
+                         to the entire project.
+
+  Phonon data            Up to 10,000 atoms and 100,000 q points. See Section
+                         9.4 for the input limits of task 302.
+
+Task 302 reports missing files or ambiguous ZIP entries
+
+  Check all three required names in Chapter 9. Convert each calculation
+  separately and include only one copy of each required file per ZIP.
+
+Why is there no dispersion curve for a single q point?
+
+  One q point supplies mode frequencies only at that point. Ftkit does not
+  interpolate additional q points or unfold a VASP supercell Γ point into a
+  primitive-cell dispersion.
+
+An older magnetic.facet still opens as a one-frame trajectory
+
+  Early versions stored magnetic structures as sequences. Run task 201
+  again with 0.1.0-beta.2 to create a static structure. The existing file's
+  contents determine its type, even if you rename it.
+
+Known limitations and remaining checks
+
+  - This release has no XDATCAR converter.
+  - More AIMD and NEB output variants still need dedicated tests.
+  - This build awaits testing on the three target Linux machines, especially
+    the CentOS 6.7 system.
+  - Building from source depends on adjacent Facet Rust crates. A standalone
+    source distribution would need pinned versions of those shared modules.
+
+Reporting a problem
+
+Include the exact command, the full error text, your operating system version,
+verification-*/report.txt and the smallest input example you can share that
+reproduces the problem. Include the output of these commands.
+
+  ftkit --version
+  pwd
+  uname -m
+  uname -r
+
+For a display problem, also include the Facet version, the converted file
+and the steps needed to reproduce what you see.
+
+
+13  Tasks 401, 402 and 403 — Density data and Cube conversion
+=============================================================
+
+13.1 Output, units and grid order
+
+All three tasks write density.cube by default. This text file contains the
+atoms, grid origin, three grid step vectors and all density values. A step
+vector gives the displacement between neighboring points along one grid
+direction.
+
+Lengths are in bohr (Bohr radii). Densities are in electrons per cubic bohr
+(e/Bohr³). When reading the list of values, the z index changes fastest,
+then y, then x. Ftkit preserves the original grid and negative values. It
+does not clip, smooth or fill invalid data.
+
+Choose an output file distinct from the input. If the input is incomplete,
+conversion fails or you interrupt the job before the output is replaced,
+the previous file remains intact.
+
+Cube files often lack explicit information about periodic boundaries. Ftkit
+uses the second comment line to record the quantity, unit, periodicity and
+loop order. The line begins with FTKIT_DENSITY_V1 and includes the fields
+quantity, unit, periodic and loop. A generic Cube reader may ignore it.
+
+  periodic=111       Periodic in all three directions.
+  periodic=000       Finite in all three directions.
+  periodic=unknown   The source provided no reliable declaration.
+
+Facet 0.1.0-beta.2 reads text Cube files. Check the release details if you
+use an older viewer. Section 13.7 explains how to review the interpretation.
+Conversion leaves the .facet and .facetproj formats unchanged. Keep the
+external Cube file when saving or sharing a project.
+
+13.2 Menu choices and five ways to run a density task
+
+Run ftkit, select 401, 402 or 403, then choose the quantity. The middle
+column gives the corresponding value for the --field option.
+
+  Choice    --field       Quantity                              Tasks
+  1         total         Electron density                      401–403
+  2         difference    Existing density difference           401
+  3         spin          Spin density                          401–403
+  4         mx            Magnetization density along x         402, 403
+  5         my            Magnetization density along y         402, 403
+  6         mz            Magnetization density along z         402, 403
+  7         up            Spin-up electron density              402, 403
+  8         down          Spin-down electron density            402, 403
+  0                       Quit the menu
+
+Choices 4–6 apply to noncollinear magnetization. The available components
+depend on the input. A request for a missing component produces an error.
+On the command line, the default field is total. In the menu or an answer
+stream, supply both the task number and the field number.
+
+Here are five ways to select an existing density difference in task 401.
+For the menu and piped examples, place diff.cube in a directory
+where it is the only input Cube file.
+
+1. Interactive menu
+
+  ftkit
+
+Enter 401, press Enter, then enter 2 and press Enter.
+
+2. Command-line options with an explicit output name
+
+  ftkit -task 401 -i diff.cube --field difference -o converted.cube
+
+3. Pipe answers with echo in Bash
+
+  echo -e "401\n2\n" | ftkit
+
+4. Pipe a group of commands
+
+  (echo 401; echo 2) | ftkit
+
+5. Redirect answers from a file
+
+  printf '401\n2\n' > cmd.in
+  ftkit < cmd.in
+
+How automatic input selection works
+
+  401    Ftkit looks for a single .cube file in the current directory,
+         excluding the default output density.cube. If several candidates
+         exist, use -i to select one.
+
+  402    Run Ftkit inside the .save directory or in a directory containing
+         exactly one *.save directory.
+
+  403    Ftkit looks for one set of standard ABACUS density files in the
+         current directory.
+
+Use -o to give the output a different name. The default behavior is to
+replace an existing output. The six other tasks still take one menu answer.
+
+13.3 Task 401 — Gaussian and other scalar Cube files
+
+  ftkit -task 401 -i input.cube -o density.cube
+  ftkit -task 401 -i diff.cube --field difference -o diff-output.cube
+  ftkit -task 401 -i spin.cube --field spin -o spin-output.cube
+
+Choose the quantity already stored in the file. A Cube file alone may not
+identify it reliably. Use difference for an existing density difference
+and spin for an existing spin density. Task 401 reads a single scalar field.
+It cannot subtract two calculations or infer spin density from total density.
+
+Supported input has one scalar value per grid point, positive grid counts
+and geometry in bohr. The origin may be nonzero and the step vectors may
+be nonorthogonal. A finite molecular grid stays finite. Ftkit preserves the
+samples without interpolation or extra boundary points.
+
+This task excludes orbital and multi-dataset Cube files, the electron
+localization function (ELF), potentials and the unit convention that uses
+negative grid counts.
+
+13.4 Task 402 — Native QE density files
+
+  ftkit -task 402 -i silicon.save -o qe-density.cube
+  ftkit -task 402 -i magnet.save --field spin -o qe-spin.cube
+  ftkit -task 402 -i soc.save --field mz -o qe-mz.cube
+
+Use a modern QE prefix.save directory, where prefix is the calculation's
+file prefix. It must contain data-file-schema.xml and exactly one of
+
+  charge-density.dat
+  charge-density.hdf5
+
+If both density files are present, Ftkit reports an ambiguity so that it
+cannot silently pick a stale copy. Conversion requires neither pp.x nor
+Python.
+
+Ftkit takes the original fast Fourier transform (FFT) grid from the output
+section of the XML file. It reads the reciprocal-lattice vectors (G vectors)
+and complex density coefficients, restores conjugate pairs and applies an
+inverse Fourier transform. It leaves the total electron count unadjusted.
+
+The result is the pseudo-electron density saved by QE. Task 402 does not
+perform a projector augmented-wave (PAW) all-electron reconstruction. In
+the Cube atom records, a charge of 0 indicates that the value was unavailable
+because Ftkit did not extract it from the UPF pseudopotential file. The
+atomic number cannot stand in for the pseudopotential's valence count.
+
+Available density fields
+
+The value of nspin identifies the spin representation in the QE data.
+For a collinear calculation, total is the sum of the two spin densities and
+spin is the spin-up density minus the spin-down density. The fields up and
+down give the individual spin densities.
+
+  nspin=1    total
+  nspin=2    total, spin, up and down
+             up   = (total + spin) / 2
+             down = (total − spin) / 2
+  nspin=4    total, mx, my and mz
+             The last three are the Cartesian components of the
+             magnetization density. There is no default single spin axis.
+
+Supported file layouts
+
+  DAT     32-bit integers, double-precision complex numbers, either byte
+          order and 4- or 8-byte Fortran record markers. Older IOTK files,
+          other integer widths and segmented large records are unsupported.
+
+  HDF5    Standard QE layouts using rhotot_g and, where present, rhodiff_g
+          or the three components m_x, m_y and m_z.
+
+13.5 Task 403 — ABACUS charge density
+
+ABACUS chg.cube is already a Cube file. You can open it directly in a viewer
+that supports Cube. Use Ftkit to check the data, standardize the output or
+select spin channels. You can skip conversion to .vasp.
+
+  ftkit -task 403 -i chg.cube -o abacus-density.cube
+  ftkit -task 403 -i OUT.calculation --field spin -o abacus-spin.cube
+
+Ftkit recognizes chg.cube, chgsN.cube and SPINN_CHG.cube. In the two channel
+patterns, N stands for the channel number, as in chgs1.cube or SPIN1_CHG.cube.
+Ftkit avoids silently picking an initial density or data from a different
+ionic step.
+
+  nspin=1    One electron density.
+  nspin=2    Channels 1 and 2 hold spin-up and spin-down densities.
+             Add them for total density. Subtract channel 2 from channel 1
+             for spin density.
+  nspin=4    Channel 1 holds the total density. Channels 2, 3 and 4 hold the
+             x, y and z components of magnetization density, respectively.
+
+Before combining channels, Ftkit checks that the grids, atoms and step
+information agree. If a required file is missing, the task fails and any
+existing output stays intact.
+
+13.6 Build requirements and validation
+
+Building the bundled static HDF5 library from source requires CMake and a C
+compiler. Users of the prebuilt program need no separate HDF5 installation.
+
+An ABACUS calculation was checked point by point. QE verification has used
+synthetic data in the standard layouts and Fourier examples that can be
+checked by hand. A comparison with pp.x using real QE calculation files
+is still pending.
+
+This build also awaits tests on the three Linux systems listed in Section
+2.4, particularly CentOS 6.7 with kernel 2.6.32.
+
+13.7 View a Cube file in Facet
+
+These steps apply to Facet 0.1.0-beta.2. Some older releases lack Cube import.
+
+  1. Copy density.cube, or the file you named with -o, to the computer
+     running Facet.
+
+  2. Choose File → Open… or use the import button under
+     Display → Isosurface.
+
+  3. If prompted, use the original calculation and your --field selection
+     to confirm the physical quantity, source unit and periodic directions.
+     To review them later, click ⋯ on the dataset row. Open
+     Volume data settings and check Physical quantity, Source unit and the
+     periodicity of each direction (a, b and c).
+
+  4. Ftkit writes densities in e/Bohr³. Facet displays charge density in
+     e/Å³. Check the field type, grid dimensions and range of values before
+     adding an isosurface or a section.
+
+  5. Save the .facetproj project and keep the original Cube file. Include
+     that file when sharing the project.
+
+The FTKIT_DENSITY_V1 comment records how Ftkit wrote the data. Some readers
+ignore it. Use the boundary conditions of the calculation. Keep a finite
+molecular grid nonperiodic. For a system with fewer than three periodic
+directions, Facet draws the periodic frame only along those directions.
+Changing the display range leaves finite directions unreplicated.
+
+For local integration of Cube data, Facet requires Charge density and
+periodicity in all three directions. Scanning tunneling microscopy (STM)
+simulation additionally requires the complete source grid. Keep the true
+quantity and boundary conditions for density differences, spin densities,
+orbitals, potentials and finite molecules. Mislabeling them as periodic
+total charge density would give the calculation the wrong physical meaning.
+You can still examine the corresponding scalar field with isosurfaces and
+sections.
+
+For detailed instructions, see the Facet User Guide, Section 11.6 for Cube
+settings, Section 8.5 for local analysis and Chapter 18 for STM. The English
+and Chinese editions use the same section numbers.

@@ -4,7 +4,7 @@
 
 **[Download the archive · 6.82 MB](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/ftkit-v0.1.0-beta.2/ftkit-0.1.0-beta.2-linux-x86_64.tar.gz)** · [Repository copy](ftkit-0.1.0-beta.2-linux-x86_64.tar.gz?raw=true) · [SHA-256](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/ftkit-v0.1.0-beta.2/SHA256SUMS.txt)
 
-[Full user guide in Chinese](用户手册.txt) · [Release history in Chinese](更新说明.txt) · [Build information](BUILDINFO.json)
+[User guide](user-guide.txt) · [User guide in Chinese](用户手册.txt) · [Release history in Chinese](更新说明.txt) · [Build information](BUILDINFO.json)
 
 ## Contents
 

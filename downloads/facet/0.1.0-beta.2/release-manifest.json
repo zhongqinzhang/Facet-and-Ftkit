@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "product": "Facet",
+  "applicationVersion": "0.1.0-beta.2",
+  "platform": "windows-x86_64",
+  "windowsInstallerVersion": "0.1.1",
+  "buildDate": "2026-12-11",
+  "publishedDate": "2026-12-16",
+  "provenance": "Original website distribution. No rebuild or re-signing.",
+  "website": "https://g.ruc.edu.cn/fct/",
+  "websiteManifest": "https://g.ruc.edu.cn/fct/downloads/latest.json",
+  "files": [
+    {
+      "filename": "Facet-Setup-0.1.0-beta.2-x64.exe",
+      "sizeBytes": 13488242,
+      "sha256": "3627c6c1528768598f7d5c210d128b727f970db6d99616dcab646f5824da5a63",
+      "url": "https://g.ruc.edu.cn/fct/downloads/Facet-Setup-0.1.0-beta.2-x64.exe"
+    },
+    {
+      "filename": "Facet-0.1.0-beta.2-x64.msi",
+      "sizeBytes": 13615104,
+      "sha256": "80d77d306fcad413cee1a8b148a9d05c69f33be5bcc1e272b84dc2643d9898c5",
+      "url": "https://g.ruc.edu.cn/fct/downloads/Facet-0.1.0-beta.2-x64.msi"
+    },
+    {
+      "filename": "Facet-0.1.0-beta.2-x64.msi.sig",
+      "sizeBytes": 416,
+      "sha256": "1e52974a4a290efb076d12296737216ea7ba33924682f74e38d96547fc1fe082",
+      "url": "https://g.ruc.edu.cn/fct/downloads/Facet-0.1.0-beta.2-x64.msi.sig"
+    },
+    {
+      "filename": "latest.json",
+      "sizeBytes": 692,
+      "sha256": "b66be277ff9cfcd8dcb603c0af26afa8d734a6b1cfe5f5b710990ad23bee7983",
+      "url": "https://g.ruc.edu.cn/fct/downloads/latest.json"
+    }
+  ],
+  "verification": {
+    "websiteSha256Match": true,
+    "msiUpdaterSignatureVerified": true,
+    "installerExecuted": false,
+    "documentation": "Four manuals and release notes and five license files extracted directly from the verified MSI."
+  }
+}

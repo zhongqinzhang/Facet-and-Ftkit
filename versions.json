@@ -2,11 +2,47 @@
   "schemaVersion": 1,
   "repository": "https://github.com/zhongqinzhang/Facet-and-Ftkit",
   "purpose": "Binary distributions and user documentation only; no application source code or development history.",
-  "updatedAt": "2026-11-08",
+  "updatedAt": "2026-12-16",
   "products": {
     "facet": {
-      "latest": "0.1.0-beta.1",
+      "latest": "0.1.0-beta.2",
       "releases": [
+        {
+          "version": "0.1.0-beta.2",
+          "applicationVersion": "0.1.0-beta.2",
+          "tag": "facet-v0.1.0-beta.2",
+          "channel": "beta",
+          "buildDate": "2026-12-11",
+          "publishedDate": "2026-12-16",
+          "platform": "windows",
+          "architecture": "x64",
+          "filename": "Facet-Setup-0.1.0-beta.2-x64.exe",
+          "path": "downloads/facet/0.1.0-beta.2/Facet-Setup-0.1.0-beta.2-x64.exe",
+          "sizeBytes": 13488242,
+          "sha256": "3627c6c1528768598f7d5c210d128b727f970db6d99616dcab646f5824da5a63",
+          "notes": "downloads/facet/0.1.0-beta.2/README.md",
+          "notesByLanguage": {
+            "en-US": "downloads/facet/0.1.0-beta.2/README.md",
+            "zh-CN": "downloads/facet/0.1.0-beta.2/README.zh-CN.md"
+          },
+          "releaseUrl": "https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/tag/facet-v0.1.0-beta.2",
+          "downloadUrl": "https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/facet-v0.1.0-beta.2/Facet-Setup-0.1.0-beta.2-x64.exe",
+          "languages": [
+            "zh-CN",
+            "en-US"
+          ],
+          "website": "https://g.ruc.edu.cn/fct/",
+          "releaseManifest": "downloads/facet/0.1.0-beta.2/release-manifest.json",
+          "updater": {
+            "filename": "Facet-0.1.0-beta.2-x64.msi",
+            "sizeBytes": 13615104,
+            "sha256": "80d77d306fcad413cee1a8b148a9d05c69f33be5bcc1e272b84dc2643d9898c5",
+            "url": "https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/facet-v0.1.0-beta.2/Facet-0.1.0-beta.2-x64.msi",
+            "signatureUrl": "https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/facet-v0.1.0-beta.2/Facet-0.1.0-beta.2-x64.msi.sig",
+            "manifest": "https://g.ruc.edu.cn/fct/downloads/latest.json"
+          },
+          "validation": "Original website installer, MSI, signature and update manifest matched by SHA-256. The MSI updater signature was verified with the client public key. No installation performed for this mirror."
+        },
         {
           "version": "0.1.0-beta.1",
           "applicationVersion": "0.1.0-beta.1",
@@ -84,8 +120,34 @@
       ]
     },
     "ftkit": {
-      "latest": "0.1.3-preview-20261022-phononfix",
+      "latest": "0.1.0-beta.2",
       "releases": [
+        {
+          "version": "0.1.0-beta.2",
+          "applicationVersion": "0.1.0-beta.2",
+          "tag": "ftkit-v0.1.0-beta.2",
+          "channel": "beta",
+          "buildDate": "2026-12-16",
+          "publishedDate": "2026-12-16",
+          "platform": "linux",
+          "architecture": "x86_64",
+          "filename": "ftkit-0.1.0-beta.2-linux-x86_64.tar.gz",
+          "path": "downloads/ftkit/0.1.0-beta.2/ftkit-0.1.0-beta.2-linux-x86_64.tar.gz",
+          "sizeBytes": 6820476,
+          "sha256": "4bc247391b589bf2de926dd6e3346ffd5ad9f1695abcb595faa4bb3d967b771e",
+          "notes": "downloads/ftkit/0.1.0-beta.2/README.md",
+          "notesByLanguage": {
+            "en-US": "downloads/ftkit/0.1.0-beta.2/README.md",
+            "zh-CN": "downloads/ftkit/0.1.0-beta.2/README.zh-CN.md"
+          },
+          "releaseUrl": "https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/tag/ftkit-v0.1.0-beta.2",
+          "downloadUrl": "https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/ftkit-v0.1.0-beta.2/ftkit-0.1.0-beta.2-linux-x86_64.tar.gz",
+          "archiveUnchanged": false,
+          "linuxExecutionPerformed": false,
+          "buildInfo": "downloads/ftkit/0.1.0-beta.2/BUILDINFO.json",
+          "binarySha256": "d3750180ff76045dd502e8b7b013fd89ef602ad11acdeee13e518f3bdbc60fa3",
+          "validation": "63 Rust workspace tests and one additional 28-atom VASP regression passed on the build host. Four packaging and five installation tests passed. Static ELF and 260 file checksums verified."
+        },
         {
           "version": "0.1.3-preview-20261022-phononfix",
           "applicationVersion": "0.1.3",

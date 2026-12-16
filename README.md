@@ -1,59 +1,54 @@
 **English** | [简体中文](README.zh-CN.md)
 
-# Facet & ftkit
+# Facet & Ftkit
 
 <a id="downloads"></a>
 ## Latest downloads
 
-| Product | Current release | Platform | Download |
+| Product | Version | Platform | Download |
 | --- | --- | --- | --- |
-| **Facet** | **0.1.0-beta.1 · Beta 1** | Windows x64 · Chinese and English | **[Download installer · 12.83 MB](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/facet-v0.1.0-beta.1/Facet-Setup-0.1.0-beta.1-x64.exe)** · [Repository copy](https://raw.githubusercontent.com/zhongqinzhang/Facet-and-Ftkit/main/downloads/facet/0.1.0-beta.1/Facet-Setup-0.1.0-beta.1-x64.exe) |
-| **ftkit** | **0.1.3-preview-20261022-phononfix** | Linux x86_64 | **[Download archive · 3.83 MB](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/ftkit-v0.1.3-preview-20261022-phononfix/ftkit-0.1.3-preview-20261022-phononfix-linux-x86_64.tar.gz)** |
+| **Facet** | **0.1.0-beta.2** | Windows x64 · English and Chinese | **[Installer · 13.49 MB](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/facet-v0.1.0-beta.2/Facet-Setup-0.1.0-beta.2-x64.exe)** · [Repository copy](https://raw.githubusercontent.com/zhongqinzhang/Facet-and-Ftkit/main/downloads/facet/0.1.0-beta.2/Facet-Setup-0.1.0-beta.2-x64.exe) |
+| **Ftkit** | **0.1.0-beta.2** | Linux x86_64 | **[Archive · 6.82 MB](https://github.com/zhongqinzhang/Facet-and-Ftkit/releases/download/ftkit-v0.1.0-beta.2/ftkit-0.1.0-beta.2-linux-x86_64.tar.gz)** · [Repository copy](https://raw.githubusercontent.com/zhongqinzhang/Facet-and-Ftkit/main/downloads/ftkit/0.1.0-beta.2/ftkit-0.1.0-beta.2-linux-x86_64.tar.gz) |
 
-**User manuals:** [Facet user manual](downloads/facet/0.1.0-beta.1/docs/en-US/user-guide.txt) · [ftkit full user guide (Chinese)](downloads/ftkit/0.1.3-preview-20261022-phononfix/用户手册.txt)  
-**Installation guides:** [Facet](downloads/facet/0.1.0-beta.1/README.md) · [ftkit](downloads/ftkit/0.1.3-preview-20261022-phononfix/README.md)
+**User manuals** · [Facet](downloads/facet/0.1.0-beta.2/docs/en-US/user-guide.txt) · [Ftkit in Chinese](downloads/ftkit/0.1.0-beta.2/用户手册.txt)
 
-[Previous versions](downloads/README.md) · [Changelog](CHANGELOG.md) · [Version manifest and checksums](versions.json)
+**Installation guides** · [Facet](downloads/facet/0.1.0-beta.2/README.md) · [Ftkit](downloads/ftkit/0.1.0-beta.2/README.md)
 
-Facet visualizes crystal and atomic structures and simulation results. ftkit converts supported VASP and Quantum ESPRESSO results into Facet files. This repository provides distributions and user documentation. Developed by **[Ji Group](https://g.ruc.edu.cn/) · Renmin University of China**.
+[Previous versions](downloads/README.md) · [Changelog](CHANGELOG.md) · [Version manifest](versions.json) · [Website](https://g.ruc.edu.cn/fct/)
+
+Facet visualizes crystal structures, atomic structures and simulation results. Ftkit converts VASP, Quantum ESPRESSO and ABACUS results and scalar Cube files for use in Facet. Developed by [Ji Group](https://g.ruc.edu.cn/) at Renmin University of China.
 
 ## Contents
 
 1. [Latest downloads](#downloads)
 2. [Getting started](#quick-start)
-3. [What's new](#changes)
+3. [What changed in Beta 2](#changes)
 4. [Checksums and versions](#versions)
 5. [Feedback](#feedback)
 
 <a id="quick-start"></a>
 ## Getting started
 
-- **Facet:** Download the EXE, save your work and close Facet, then run setup and choose a language and installation scope. One application core includes both languages. Later in-app language changes take effect after restart. See the [installation guide](downloads/facet/0.1.0-beta.1/README.md) for steps and validation limits.
-- **ftkit:** Follow the [installation guide](downloads/ftkit/0.1.3-preview-20261022-phononfix/README.md) to verify and extract the tar.gz archive, then run `bash verify.sh`. Keep the extracted directory. Run `ftkit` in your calculation directory; Python and Facet are not required. The complete ftkit manual is currently available in Chinese.
+- **Facet** · Save your work, close Facet and run the EXE. Choose your installation language. If you use Beta 1, install Beta 2 once to enable future in-app updates.
+- **Ftkit** · [Verify and extract the archive](downloads/ftkit/0.1.0-beta.2/README.md#install), run `bash verify.sh` and then `source "$HOME/.config/ftkit/env.sh"`. Keep the extracted directory. Run `ftkit --version` to confirm the version, then `ftkit` in a calculation directory.
 
 <a id="changes"></a>
-## What's new
+## What changed in Beta 2
 
-Facet Beta 1 expands the shared covalent-radius table to 96 entries, corrects Lr, identifies estimates/compilations/predictions/fallbacks, adds About and manual update checking, includes third-party notices, and updates both manuals. Old covalent-bond caches are rebuilt; coordinates, colors, manual bonds and saved radius multipliers retain their existing contracts.
+**Facet** now downloads and verifies updates from the website through **Help → About Facet → Check for updates**. This is the original December 11, 2026 website build. [Release notes](downloads/facet/0.1.0-beta.2/docs/en-US/release-notes.txt)
 
-Static checks, builds, package inspection and sample UI/save/reopen review were completed. No automated tests were run. English first launch after installation, replacement installation, uninstall and native exports were not rechecked for the final package. Some historical palette acquisition records remain incomplete. See the [release details](downloads/facet/0.1.0-beta.1/README.md#verification).
-
-The current ftkit package remains the October 22 phonon-fix archive. It is preserved without rebuilding.
+**Ftkit** now uses the same version number as Facet. Beta 2 succeeds the October 22 preview `0.1.3-preview-20261022-phononfix`. It adds density conversions (401–403), trajectory sampling and NEB fixes. The Linux executable was cross-compiled and checked for static linking. Linux host testing is still pending. [Changes and verification](downloads/ftkit/0.1.0-beta.2/README.md#changes)
 
 <a id="versions"></a>
 ## Checksums and versions
 
-[Facet SHA-256](downloads/facet/0.1.0-beta.1/SHA256SUMS.txt) · [ftkit SHA-256](downloads/ftkit/0.1.3-preview-20261022-phononfix/SHA256SUMS.txt)
+[Facet SHA-256](downloads/facet/0.1.0-beta.2/SHA256SUMS.txt) · [Ftkit SHA-256](downloads/ftkit/0.1.0-beta.2/SHA256SUMS.txt)
 
-```powershell
-Get-FileHash -Algorithm SHA256 .\Facet-Setup-0.1.0-beta.1-x64.exe
-```
+Each release has its own directory and tag. [versions.json](versions.json) identifies the current package for each product. Previous versions remain available even when the numbering changes.
 
-Each release has its own directory and tag. Existing packages, manuals and checksums are retained. [versions.json](versions.json) explicitly selects the current release for each product; filename sorting does not determine release order. The chosen Beta version is `0.1.0-beta.1`.
-
-Facet-owned and ftkit-owned source code is excluded. The accompanying [WiX/option-ext source archives](downloads/facet/0.1.0-beta.1/third-party-sources/README.md) are third-party compliance materials, do not need installation and are separate from the main installer. GitHub's automatic Source code archives are snapshots of this distribution repository; install using the specific EXE or tar.gz above.
+Use the EXE or tar.gz above for installation. GitHub's automatic source archives are snapshots of this distribution repository. The repository contains no application source code. [Facet license notices](downloads/facet/0.1.0-beta.2/licenses/README.md) and [third-party source files](downloads/facet/0.1.0-beta.2/third-party-sources/README.md) accompany the installer. Ftkit includes its notices in the archive.
 
 <a id="feedback"></a>
 ## Feedback
 
-Please include the product, full release version, operating system and reproduction steps in [Issues](https://github.com/zhongqinzhang/Facet-and-Ftkit/issues).
+Include the product name, full version, operating system and steps to reproduce the problem in [Issues](https://github.com/zhongqinzhang/Facet-and-Ftkit/issues).

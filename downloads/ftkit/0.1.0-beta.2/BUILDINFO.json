@@ -1,0 +1,53 @@
+{
+  "package": "ftkit-0.1.0-beta.2-linux-x86_64",
+  "applicationVersion": "0.1.0-beta.2",
+  "buildDate": "2026-12-16T07:38:08Z",
+  "buildHost": "x86_64-pc-windows-msvc",
+  "target": "x86_64-unknown-linux-musl",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-pc-windows-msvc\nrelease: 1.97.1\nLLVM version: 22.1.6",
+  "profile": "release",
+  "lockedDependencies": true,
+  "linker": "rust-lld GNU via documented HDF5 host-library filter",
+  "elfAudit": {
+    "class": "ELF64",
+    "machine": "x86-64",
+    "type": "ET_EXEC",
+    "interpreter": null,
+    "sharedLibraryDependencies": []
+  },
+  "binarySha256": "d3750180ff76045dd502e8b7b013fd89ef602ad11acdeee13e518f3bdbc60fa3",
+  "lockSha256": "e73666355eb58092ff12445fc493e4ba349a4571e228412f6c6ce2cc195baa9e",
+  "testedOnLinux": [],
+  "runtimeRequirements": [
+    "Linux x86_64",
+    "no dynamically linked libc",
+    "no Python",
+    "no QE/HDF5 installation"
+  ],
+  "verificationRequirements": [
+    "Bash 4+",
+    "coreutils",
+    "awk",
+    "grep",
+    "cmp",
+    "unzip optional"
+  ],
+  "qeDensityVerification": "synthetic official-layout DAT/HDF5 and analytic Fourier profiles; real SCF/pp.x comparison pending",
+  "sourceSha256": "8211b3dff954a8ac7a46ed898208890adcf46d495af695cc36d5f265b414c528",
+  "localTests": [
+    {
+      "name": "rust-workspace",
+      "returncode": 0,
+      "passed": 63,
+      "ignored": 1
+    },
+    {
+      "name": "packaging-tests",
+      "returncode": 0
+    },
+    {
+      "name": "pnpm-check",
+      "returncode": 0
+    }
+  ]
+}

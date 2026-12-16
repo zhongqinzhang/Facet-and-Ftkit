@@ -2,15 +2,23 @@
 
 # 更新记录
 
-**最新发布：2026-11-08** · [下载](README.zh-CN.md#downloads)
+**最新发布：2026-12-16** · [下载](README.zh-CN.md#downloads)
 
 ## 目录
 
-1. [2026-11-08 · Facet Beta 1](#release-2026-11-08)
-2. [2026-11-06 · 文档勘误](#docs-2026-11-06)
-3. [2026-10-23 · Alpha 与声子修正](#release-2026-10-23)
-4. [2026-10-17 · 首次发布](#release-2026-10-17)
-5. [版本规则](#future-releases)
+1. [2026-12-16 · Facet 与 Ftkit Beta 2](#release-2026-12-16)
+2. [2026-11-08 · Facet Beta 1](#release-2026-11-08)
+3. [2026-11-06 · 文档勘误](#docs-2026-11-06)
+4. [2026-10-23 · Alpha 与声子修正](#release-2026-10-23)
+5. [2026-10-17 · 首次发布](#release-2026-10-17)
+6. [版本规则](#future-releases)
+
+<a id="release-2026-12-16"></a>
+## 2026-12-16 · Facet 与 Ftkit Beta 2
+
+- [Facet](downloads/facet/0.1.0-beta.2/README.zh-CN.md) 同步 12 月 11 日的官网 Windows 安装包、更新 MSI 与签名。现在可在“关于 Facet”中下载并验证更新。已核对官网文件摘要和更新签名。
+- [Ftkit](downloads/ftkit/0.1.0-beta.2/README.zh-CN.md) 采用与 Facet 相同的版本号。相对十月预览包，增加密度转换、轨迹抽帧和 NEB 修复。Linux x86_64 包通过静态链接与归档核验，Linux 实机兼容性待验证。
+- 旧发行包、手册、标签及校验值保持不变。
 
 <a id="release-2026-11-08"></a>
 ## 2026-11-08 · Facet 0.1.0-beta.1

@@ -2,15 +2,23 @@
 
 # Changelog
 
-**Latest publication: 2026-11-08** · [Download](README.md#downloads)
+**Latest publication: 2026-12-16** · [Download](README.md#downloads)
 
 ## Contents
 
-1. [2026-11-08 · Facet Beta 1](#release-2026-11-08)
-2. [2026-11-06 · Documentation erratum](#docs-2026-11-06)
-3. [2026-10-23 · Alpha and phonon fix](#release-2026-10-23)
-4. [2026-10-17 · Initial publication](#release-2026-10-17)
-5. [Version policy](#future-releases)
+1. [2026-12-16 · Facet and Ftkit Beta 2](#release-2026-12-16)
+2. [2026-11-08 · Facet Beta 1](#release-2026-11-08)
+3. [2026-11-06 · Documentation erratum](#docs-2026-11-06)
+4. [2026-10-23 · Alpha and phonon fix](#release-2026-10-23)
+5. [2026-10-17 · Initial publication](#release-2026-10-17)
+6. [Version policy](#future-releases)
+
+<a id="release-2026-12-16"></a>
+## 2026-12-16 · Facet and Ftkit Beta 2
+
+- [Facet](downloads/facet/0.1.0-beta.2/README.md) mirrors the December 11 Windows website build, its updater MSI and signature. About now downloads and verifies updates. Website checksums and the updater signature were verified.
+- [Ftkit](downloads/ftkit/0.1.0-beta.2/README.md) adopts the Facet version number and adds density conversion, trajectory sampling and NEB fixes since the October preview. Static linking and archive checks passed. Testing on a Linux host remains pending.
+- Older distributions, manuals, tags and checksums remain available.
 
 <a id="release-2026-11-08"></a>
 ## 2026-11-08 · Facet 0.1.0-beta.1
